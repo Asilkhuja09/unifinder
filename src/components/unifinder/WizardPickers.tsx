@@ -5,6 +5,7 @@ import { majorTheme, type MajorTheme } from "@/lib/majorThemes";
 import { COUNTRIES, MAJORS, REGIONS, UNIVERSITIES, type Region } from "@/data/extendedData";
 import { UniversityThumb } from "@/components/unifinder/UniversityThumb";
 import { cn } from "@/lib/utils";
+import { DirectionFinder, DirectionTeaser } from "./DirectionFinder";
 import { Flag, Highlight, OptionCard, inputCls, stagger } from "./WizardParts";
 
 /* ------------------------------------------------------------------ */
@@ -229,6 +230,7 @@ export function MajorPicker({ value, onSelect }: { value: string; onSelect: (m: 
   const { t, tt } = useI18n();
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<string | null>(null);
+  const [finderOpen, setFinderOpen] = useState(false);
 
   const query = q.trim();
   const shown = useMemo(() => {
@@ -240,8 +242,25 @@ export function MajorPicker({ value, onSelect }: { value: string; onSelect: (m: 
   const selTheme = value ? majorTheme(value) : null;
   const SelIcon = selTheme ? (THEME_ICONS[selTheme.id] ?? Sparkles) : Sparkles;
 
+  if (finderOpen) {
+    return (
+      <DirectionFinder
+        onClose={() => setFinderOpen(false)}
+        onPick={(m) => {
+          onSelect(m);
+          setFinderOpen(false);
+        }}
+      />
+    );
+  }
+
   return (
     <div className="space-y-5">
+      <DirectionTeaser
+        onOpen={() => setFinderOpen(true)}
+        icons={[Cpu, Cog, Dna, BookOpen, Palette, Sigma]}
+      />
+
       {/* Selected hero */}
       <div
         className={cn(

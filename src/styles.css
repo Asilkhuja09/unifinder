@@ -366,3 +366,92 @@ select option {
     left: 100%;
   }
 }
+
+/* ---------- "Find my direction" illustrations ---------- */
+@keyframes dir-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dir-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dir-twinkle {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes dir-sway {
+  50% {
+    transform: translateY(-3px) scaleX(0.96);
+  }
+}
+
+@keyframes dir-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility dir-spin {
+  animation: dir-spin 70s linear infinite;
+}
+
+@utility dir-spin-slow {
+  animation: dir-spin 40s linear infinite;
+}
+
+@utility dir-spin-rev {
+  animation: dir-spin 30s linear infinite reverse;
+}
+
+@utility dir-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: dir-draw 1.5s 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@utility dir-twinkle {
+  animation: dir-twinkle 3.2s ease-in-out infinite;
+}
+
+@utility dir-sway {
+  animation: dir-sway 4s ease-in-out infinite;
+}
+
+@utility dir-float {
+  animation: wiz-float 4.2s ease-in-out infinite;
+}
+
+@utility dir-rise {
+  animation: dir-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dir-spin,
+  .dir-spin-slow,
+  .dir-spin-rev,
+  .dir-twinkle,
+  .dir-sway,
+  .dir-float,
+  .dir-rise {
+    animation: none !important;
+  }
+  .dir-draw {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
