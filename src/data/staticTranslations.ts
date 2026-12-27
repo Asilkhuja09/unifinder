@@ -13,6 +13,7 @@
 import { DIRECTION_ROWS } from "./directionRows";
 import { DIRECTION_ROWS_FOCUS } from "./directionRowsFocus";
 import { DIRECTION_ROWS_DEEP } from "./directionRowsDeep";
+import { APPLICATION_ROWS } from "./applicationRows";
 
 export const STATIC_LANGS = ["uz", "ru", "zh", "tr", "ar", "es", "fr", "de"] as const;
 export type StaticLang = (typeof STATIC_LANGS)[number];
@@ -521,7 +522,7 @@ const DEEP_ROWS: readonly Row[] = [
   ["Could not copy the link", "Havolani nusxalab bo'lmadi", "Не удалось скопировать ссылку", "无法复制链接", "Bağlantı kopyalanamadı", "تعذّر نسخ الرابط", "No se pudo copiar el enlace", "Impossible de copier le lien", "Der Link konnte nicht kopiert werden"],
 ];
 
-const TABLE: Table = buildTable(UI_ROWS, REGION_ROWS, COUNTRY_ROWS, FIELD_ROWS, DESCRIPTION_ROWS, DEEP_ROWS, DIRECTION_ROWS, DIRECTION_ROWS_FOCUS, DIRECTION_ROWS_DEEP);
+const TABLE: Table = buildTable(UI_ROWS, REGION_ROWS, COUNTRY_ROWS, FIELD_ROWS, DESCRIPTION_ROWS, DEEP_ROWS, DIRECTION_ROWS, DIRECTION_ROWS_FOCUS, DIRECTION_ROWS_DEEP, APPLICATION_ROWS);
 
 /**
  * Sentences with a part that changes. `{x}` / `{name}` marks the changing part; it is looked up in
@@ -736,6 +737,6 @@ export function staticTranslate(lang: string, text: string): string | undefined 
 /** For tests and tooling: every English string that has a hand-written translation. */
 export function staticKeys(): string[] {
   const keys = new Set<string>();
-  for (const rows of [UI_ROWS, REGION_ROWS, COUNTRY_ROWS, FIELD_ROWS, DESCRIPTION_ROWS, DEEP_ROWS, DIRECTION_ROWS, DIRECTION_ROWS_FOCUS, DIRECTION_ROWS_DEEP]) for (const row of rows) keys.add(row[0]);
+  for (const rows of [UI_ROWS, REGION_ROWS, COUNTRY_ROWS, FIELD_ROWS, DESCRIPTION_ROWS, DEEP_ROWS, DIRECTION_ROWS, DIRECTION_ROWS_FOCUS, DIRECTION_ROWS_DEEP, APPLICATION_ROWS]) for (const row of rows) keys.add(row[0]);
   return [...keys];
 }

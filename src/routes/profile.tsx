@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
+  ClipboardList,
   FileText,
   Heart,
   LogIn,
@@ -101,6 +102,12 @@ function ProfilePage() {
           <p className="truncate text-sm text-muted-foreground">{email || tt("Not signed in")}</p>
         </div>
         <div className="ms-auto flex flex-wrap items-center gap-2">
+          <Link
+            to="/applications"
+            className="glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm text-primary transition-colors hover:border-primary/60"
+          >
+            <ClipboardList className="size-4" /> {tt("My applications")}
+          </Link>
           {user ? (
             <Button
               variant="outline"

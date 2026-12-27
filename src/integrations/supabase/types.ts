@@ -14,6 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      applications: {
+        Row: {
+          checklist: string[]
+          created_at: string
+          deadline: string | null
+          id: string
+          notes: string
+          round: string
+          status: string
+          university_id: string
+          university_name: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          checklist?: string[]
+          created_at?: string
+          deadline?: string | null
+          id?: string
+          notes?: string
+          round?: string
+          status?: string
+          university_id: string
+          university_name?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          checklist?: string[]
+          created_at?: string
+          deadline?: string | null
+          id?: string
+          notes?: string
+          round?: string
+          status?: string
+          university_id?: string
+          university_name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       essay_evaluations: {
         Row: {
           actionable_steps: Json

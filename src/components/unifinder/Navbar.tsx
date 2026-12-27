@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown, Crown, Menu, UserRound } from "lucide-react";
+import { ChevronDown, ClipboardList, Crown, Menu, UserRound } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import {
   Sheet,
@@ -34,6 +34,13 @@ export function Navbar({ onStart }: { onStart: () => void }) {
     { to: "/scholarships", label: tt("Scholarships") },
     { to: "/essay", label: tt("Essay Analyzer") },
     { to: "/stories", label: tt("Student Stories") },
+  ] as const;
+  // The desktop row of links is already full, so on desktop the hub is an icon button (wide screens
+  // only) and is also linked from the home page and the profile; the menu lists it as a link.
+  const menuLinks = [
+    ...links.slice(0, 3),
+    { to: "/applications", label: tt("My applications") },
+    ...links.slice(3),
   ] as const;
 
   return (
@@ -106,6 +113,15 @@ export function Navbar({ onStart }: { onStart: () => void }) {
             )}
           </div>
 
+          <Link
+            to="/applications"
+            aria-label={tt("My applications")}
+            title={tt("My applications")}
+            className="glass hidden size-10 place-items-center rounded-full text-primary transition-colors hover:border-primary/60 2xl:grid"
+          >
+            <ClipboardList className="size-4" />
+          </Link>
+
           {(user || hint) && (
             <Link
               to="/profile"
@@ -157,7 +173,7 @@ export function Navbar({ onStart }: { onStart: () => void }) {
                 </SheetTitle>
               </SheetHeader>
               <nav className="flex flex-col gap-1 px-3 py-4">
-                {links.map((l) => (
+                {menuLinks.map((l) => (
                   <Link
                     key={l.to}
                     to={l.to}
