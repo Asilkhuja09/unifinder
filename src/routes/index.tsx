@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
-import { ClipboardList, GraduationCap, PenLine, University } from "lucide-react";
+import { ClipboardList, GraduationCap, ListChecks, PenLine, University } from "lucide-react";
 import { PageShell } from "@/components/unifinder/PageShell";
 import { useI18n } from "@/lib/i18n";
 import { FAQ_TRANSLATIONS } from "@/data/faqTranslations";
@@ -73,6 +73,12 @@ function Content() {
       body: "Sovereign funding tracks — DAAD, MEXT, CSC, GKS, Fulbright, Knight-Hennessy — with coverage and official portals.",
     },
     {
+      to: "/applications" as const,
+      icon: ListChecks,
+      title: "My applications",
+      body: "Track every application in one place, like Common App: status, deadlines and a checklist for each university.",
+    },
+    {
       to: "/essay" as const,
       icon: PenLine,
       title: "Essay Analyzer",
@@ -128,7 +134,7 @@ function Content() {
               <Link
                 key={s.to}
                 to={s.to}
-                className="glass group rounded-2xl p-6 transition-colors hover:border-primary/60"
+                className="glass group rounded-2xl p-6 transition-colors hover:border-primary/60 sm:last:odd:col-span-2"
               >
                 <s.icon className="size-6 text-primary" />
                 <h3 className="mt-4 font-display text-2xl text-primary">{tt(s.title)}</h3>
