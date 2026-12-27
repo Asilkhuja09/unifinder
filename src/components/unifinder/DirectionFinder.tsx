@@ -3,17 +3,20 @@ import { Check, ChevronLeft, Compass, RotateCcw, Sparkles } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import {
+  DRIVERS,
+  PRIORITIES,
   QUESTION_COUNT,
   STAGES,
   TRAITS,
   nextQuestion,
+  pathSoFar,
   resolveDirection,
   type RootId,
 } from "@/lib/direction";
 import { DirectionArt } from "./DirectionArt";
 import { OptionCard, stagger } from "./WizardParts";
 
-const STORAGE_KEY = "unifinder.direction.v1";
+const STORAGE_KEY = "unifinder.direction.v2";
 const LETTERS = ["A", "B", "C", "D"] as const;
 
 /** Accent colour of each root direction (site theme variables). */
@@ -95,15 +98,15 @@ export function DirectionTeaser({
           </span>
           <span className="mt-1.5 block max-w-xl text-sm text-muted-foreground">
             {tt(
-              "Not sure what to study? Answer four short questions and we will find the direction that fits you.",
+              "Not sure what to study? Answer seven short questions and we will find the direction that fits you.",
             )}
           </span>
           <span className="mt-3 flex flex-wrap items-center gap-2 text-xs text-primary/85">
             <span className="rounded-full border border-primary/30 bg-background/40 px-2.5 py-1">
-              {tt("4 questions")}
+              {tt("7 questions")}
             </span>
             <span className="rounded-full border border-primary/30 bg-background/40 px-2.5 py-1">
-              {tt("About 2 minutes")}
+              {tt("About 3 minutes")}
             </span>
             <span className="flex -space-x-1.5 rtl:space-x-reverse" aria-hidden>
               {icons.map((Icon, i) => (
@@ -126,7 +129,7 @@ export function DirectionTeaser({
   );
 }
 
-/** The four levels, filling in as the test gets deeper. */
+/** The seven levels, filling in as the test gets deeper. */
 function Rail({ done, current }: { done: number; current: number }) {
   const { tt } = useI18n();
   return (
@@ -195,6 +198,7 @@ export function DirectionFinder({
 
   const question = nextQuestion(answers);
   const result = resolveDirection(answers);
+  const path = pathSoFar(answers);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -283,6 +287,21 @@ export function DirectionFinder({
             <p className="text-xs text-primary/80">
               {tt(STAGES[question.stage])} · {answers.length + 1}/{QUESTION_COUNT}
             </p>
+            {path.root && (
+              <p className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+                <span className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-primary/90">
+                  {tt(path.root.label)}
+                </span>
+                {path.leaf && (
+                  <>
+                    <ChevronLeft className="size-3 rotate-180 rtl:rotate-0" aria-hidden />
+                    <span className="rounded-full border border-border bg-velvet/50 px-2.5 py-0.5 text-foreground/85">
+                      {tt(path.leaf.title)}
+                    </span>
+                  </>
+                )}
+              </p>
+            )}
             <h3 className="font-display text-2xl leading-snug text-gilded sm:text-3xl">
               {tt(question.prompt)}
             </h3>
@@ -390,6 +409,7 @@ export function DirectionFinder({
             >
               <p className="text-xs text-primary/80">{tt("Your specialization")}</p>
               <p className="mt-1 text-lg font-semibold text-foreground">{tt(result.leaf.title)}</p>
+              <p className="mt-1 text-sm text-primary/90">{tt(result.focus)}</p>
               <p className="mt-3 text-xs text-primary/80">{tt("Typical paths")}</p>
               <p className="mt-1 text-sm text-muted-foreground">{tt(result.root.careers)}</p>
             </div>
@@ -405,9 +425,33 @@ export function DirectionFinder({
                 {tt(TRAITS[result.trait].description)}
               </p>
             </div>
+            <div
+              className="wiz-rise rounded-2xl border border-border bg-velvet/40 p-5"
+              style={stagger(7)}
+            >
+              <p className="text-xs text-primary/80">{tt("What drives you")}</p>
+              <p className="mt-1 text-lg font-semibold text-foreground">
+                {tt(DRIVERS[result.driver].title)}
+              </p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                {tt(DRIVERS[result.driver].description)}
+              </p>
+            </div>
+            <div
+              className="wiz-rise rounded-2xl border border-border bg-velvet/40 p-5"
+              style={stagger(8)}
+            >
+              <p className="text-xs text-primary/80">{tt("What matters most to you")}</p>
+              <p className="mt-1 text-lg font-semibold text-foreground">
+                {tt(PRIORITIES[result.priority].title)}
+              </p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                {tt(PRIORITIES[result.priority].hint)}
+              </p>
+            </div>
           </div>
 
-          <div className="wiz-rise space-y-3" style={stagger(7)}>
+          <div className="wiz-rise space-y-3" style={stagger(9)}>
             <div>
               <p className="text-sm font-medium text-primary/90">{tt("Majors that fit you")}</p>
               <p className="text-xs text-muted-foreground">
@@ -420,10 +464,15 @@ export function DirectionFinder({
                   key={m}
                   type="button"
                   onClick={() => onPick(m)}
-                  style={stagger(8 + i) as CSSProperties}
+                  style={stagger(10 + i) as CSSProperties}
                   className="wiz-rise inline-flex items-center gap-1.5 rounded-full border border-border bg-velvet/40 px-4 py-2 text-sm outline-none transition-all hover:border-primary/70 hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring active:scale-95"
                 >
                   {tt(m)}
+                  {i === 0 && (
+                    <span className="rounded-full bg-gradient-to-br from-gold-soft to-gold px-2 py-0.5 text-[10px] font-semibold text-primary-foreground">
+                      {tt("Best fit")}
+                    </span>
+                  )}
                 </button>
               ))}
             </div>
